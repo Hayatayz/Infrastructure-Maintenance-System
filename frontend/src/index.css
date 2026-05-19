@@ -1,20 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --surface2: #21262d;
-  --border: #30363d;
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  --primary: #1a8a5a;
-  --primary-hover: #1ea066;
-  --primary-glow: rgba(26, 138, 90, 0.2);
-  --danger: #f85149;
-  --warning: #f0883e;
-  --info: #58a6ff;
-  --success: #3fb950;
-  --radius: 10px;
+  --bg: #12100c;
+  --surface: #1e1b16;
+  --surface2: #2c261f;
+  --border: #bfa28c;
+  --text: #f3e4c9;
+  --text-muted: #babf94;
+  --primary: #a98b76;
+  --primary-hover: #bfa28c;
+  --primary-glow: rgba(191, 162, 140, 0.22);
+  --danger: #d36c55;
+  --warning: #bfa28c;
+  --info: #babf94;
+  --success: #f3e4c9;
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,11 +43,11 @@ a { color: inherit; text-decoration: none; }
   transition: all 0.2s;
 }
 .btn-primary { background: var(--primary); color: #fff; }
-.btn-primary:hover { background: var(--primary-hover); box-shadow: 0 0 16px var(--primary-glow); }
+.btn-primary:hover { background: var(--primary-hover); box-shadow: 0 0 18px var(--primary-glow); }
 .btn-danger  { background: var(--danger); color: #fff; }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
 .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* Cards */
 .card {
@@ -79,11 +79,22 @@ input, select, textarea {
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 14px;
+  padding: 12px 14px;
   color: var(--text);
   font-family: 'Sora', sans-serif;
   font-size: 14px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
+  min-height: 44px;
+}
+select {
+  cursor: pointer;
+  padding-right: 38px;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(243, 228, 201, 0.9) 50%),
+                    linear-gradient(135deg, rgba(243, 228, 201, 0.9) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 12px) center;
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+  appearance: auto;
 }
 input:focus, select:focus, textarea:focus {
   outline: none;

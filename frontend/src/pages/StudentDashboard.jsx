@@ -100,22 +100,22 @@ export default function StudentDashboard() {
                 <div className="form-group">
                   <label>Category</label>
                   <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
-                    <option>Furniture</option>
-                    <option>Electrical</option>
-                    <option>Plumbing</option>
-                    <option>Door & Key</option>
-                    <option>Network</option>
-                    <option>Cleaning</option>
-                    <option>Others</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Door & Key">Door & Key</option>
+                    <option value="Network">Network</option>
+                    <option value="Cleaning">Cleaning</option>
+                    <option value="Others">Others</option>
                   </select>
                 </div>
                 <div className="form-group">
                   <label>Priority</label>
                   <select value={form.priority} onChange={e => setForm({ ...form, priority: e.target.value })}>
-                    <option>Low</option>
-                    <option>Medium</option>
-                    <option>High</option>
-                    <option>Urgent</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
                   </select>
                 </div>
               </div>

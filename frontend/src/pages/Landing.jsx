@@ -6,7 +6,7 @@ export default function Landing() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Navbar */}
       <nav className="navbar">
-        <div className="navbar-brand">🏫 AASTU Maintenance</div>
+        <div className="navbar-brand">AASTU Maintenance</div>
         <div style={{ display: 'flex', gap: '12px' }}>
           <button className="btn btn-outline" onClick={() => navigate('/login')}>Login</button>
           <button className="btn btn-primary" onClick={() => navigate('/register')}>Register</button>
@@ -15,7 +15,7 @@ export default function Landing() {
 
       {/* Hero */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '40px 20px' }}>
-        <div style={{ fontSize: '64px', marginBottom: '24px' }}>🏗️</div>
+        <div style={{ fontSize: '64px', marginBottom: '24px' }}></div>
         <h1 style={{ fontSize: '42px', fontWeight: '700', marginBottom: '16px', lineHeight: 1.2 }}>
           AASTU Infrastructure<br />
           <span style={{ color: 'var(--primary)' }}>Maintenance System</span>
@@ -37,10 +37,10 @@ export default function Landing() {
       {/* Features */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px', padding: '40px', maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
         {[
-          { icon: '🎓', title: 'Students', desc: 'Report dorm issues — broken furniture, sockets, bulbs and more' },
-          { icon: '👨‍🏫', title: 'Teachers', desc: 'Report classroom issues — projectors, doors, network problems' },
-          { icon: '🔑', title: 'Proctors', desc: 'Manage and track reports from your assigned dorm block' },
-          { icon: '⚙️', title: 'Admin', desc: 'Full system overview, user management and report control' },
+          { icon: '', title: 'Students', desc: 'Report dorm issues — broken furniture, sockets, bulbs and more' },
+          { icon: '', title: 'Teachers', desc: 'Report classroom issues — projectors, doors, network problems' },
+          { icon: '', title: 'Proctors', desc: 'Manage and track reports from your assigned dorm block' },
+          { icon: '', title: 'Admin', desc: 'Full system overview, user management and report control' },
         ].map(f => (
           <div key={f.title} className="card" style={{ textAlign: 'center' }}>
             <div style={{ fontSize: '36px', marginBottom: '12px' }}>{f.icon}</div>
