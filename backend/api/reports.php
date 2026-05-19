@@ -29,7 +29,6 @@ if ($method === 'GET' && !$reportId) {
         $stmt->execute([$user['id']]);
 
     } elseif ($user['role'] === 'proctor') {
-        // Only see reports from their assigned block
         $stmt = $db->prepare('
             SELECT mr.*, u.full_name AS reporter_name, u.student_id_num
             FROM maintenance_requests mr
@@ -38,6 +37,20 @@ if ($method === 'GET' && !$reportId) {
             ORDER BY mr.reported_at DESC
         ');
         $stmt->execute([$user['assigned_block']]);
+
+    } elseif ($user['role'] === 'key_officer') {
+        $block = $user['assigned_block'];
+        $stmt = $db->prepare('
+            SELECT mr.*, u.full_name AS reporter_name, u.department
+            FROM maintenance_requests mr
+            JOIN users u ON mr.reported_by = u.id
+            WHERE u.role = "teacher"
+              AND (mr.building_name = ? OR mr.building_name LIKE ? OR mr.building_name LIKE ?)
+            ORDER BY mr.reported_at DESC
+        ');
+        $likeBlock = '%Block ' . $block . '%';
+        $likeNum   = '%' . $block . '%';
+        $stmt->execute([$block, $likeBlock, $likeNum]);
 
     } else {
         $stmt = $db->prepare('
@@ -170,6 +183,10 @@ if ($method === 'PUT' && $reportId) {
     $report = $stmt->fetch();
     if (!$report) error('Report not found', 404);
 
+    if (!canUpdateReport($user, $report, $db)) {
+        error('Forbidden', 403);
+    }
+
     $stmt = $db->prepare('
         UPDATE maintenance_requests
         SET status        = ?,
@@ -199,6 +216,28 @@ if ($method === 'PUT' && $reportId) {
     ]);
 
     respond(['message' => 'Report updated successfully']);
+}
+
+function canUpdateReport(array $user, array $report, PDO $db): bool {
+    $role = $user['role'];
+    if (in_array($role, ['admin', 'technician', 'facility_manager'])) {
+        return true;
+    }
+    if ($role === 'proctor') {
+        return (string)$report['block'] === (string)$user['assigned_block'];
+    }
+    if ($role === 'key_officer') {
+        $reporter = $db->prepare('SELECT role FROM users WHERE id = ?');
+        $reporter->execute([$report['reported_by']]);
+        $reporterRole = $reporter->fetchColumn();
+        if ($reporterRole !== 'teacher') return false;
+        $block = (string)$user['assigned_block'];
+        $building = (string)($report['building_name'] ?? '');
+        return $building === $block
+            || str_contains($building, 'Block ' . $block)
+            || str_contains($building, $block);
+    }
+    return false;
 }
 
 error('Not found', 404);

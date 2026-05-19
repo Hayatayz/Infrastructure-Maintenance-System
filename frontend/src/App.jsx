@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import ProctorDashboard from './pages/ProctorDashboard';
+import KeyOfficerDashboard from './pages/KeyOfficerDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 
 function ProtectedRoute({ children, roles }) {
@@ -21,8 +22,9 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/login" element={user ? <Navigate to={`/dashboard/${user.role}`} /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to={`/dashboard/${user.role}`} /> : <Register />} />
+      <Route path="/login" element={user ? <Navigate to={user.role === 'key_officer' ? '/dashboard/key-officer' : `/dashboard/${user.role}`} /> : <Login />} />
+      <Route path="/register" element={<Navigate to="/register/student" replace />} />
+      <Route path="/register/:role" element={<Register />} />
 
       <Route path="/dashboard/student" element={
         <ProtectedRoute roles={['student']}><StudentDashboard /></ProtectedRoute>
@@ -32,6 +34,9 @@ function AppRoutes() {
       } />
       <Route path="/dashboard/proctor" element={
         <ProtectedRoute roles={['proctor']}><ProctorDashboard /></ProtectedRoute>
+      } />
+      <Route path="/dashboard/key-officer" element={
+        <ProtectedRoute roles={['key_officer']}><KeyOfficerDashboard /></ProtectedRoute>
       } />
       <Route path="/dashboard/admin" element={
         <ProtectedRoute roles={['admin', 'technician', 'facility_manager']}><AdminDashboard /></ProtectedRoute>

@@ -59,7 +59,7 @@ if ($method === 'POST' && $action === 'register') {
         if (empty($body[$field])) error("Field '$field' is required");
     }
 
-    $allowedRoles = ['student', 'teacher', 'proctor'];
+    $allowedRoles = ['student', 'teacher', 'proctor', 'key_officer'];
     if (!in_array($body['role'], $allowedRoles)) error('Invalid role');
 
     // Role-specific validation
@@ -67,7 +67,7 @@ if ($method === 'POST' && $action === 'register') {
         if (empty($body['student_id_num'])) error('Student ID is required');
         if (empty($body['phone']))          error('Phone number is required');
     }
-    if ($body['role'] === 'proctor') {
+    if ($body['role'] === 'proctor' || $body['role'] === 'key_officer') {
         if (empty($body['assigned_block'])) error('Block assignment is required');
     }
 
@@ -79,22 +79,32 @@ if ($method === 'POST' && $action === 'register') {
 
     $hash = password_hash($body['password'], PASSWORD_BCRYPT);
 
-    $stmt = $db->prepare('
-        INSERT INTO users
-            (username, password, full_name, email, phone, role, department, assigned_block, student_id_num)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ');
-    $stmt->execute([
-        $body['username'],
-        $hash,
-        $body['full_name'],
-        $body['email'],
-        $body['phone']          ?? null,
-        $body['role'],
-        $body['department']     ?? null,
-        $body['assigned_block'] ?? null,
-        $body['student_id_num'] ?? null,
-    ]);
+    try {
+        $stmt = $db->prepare('
+            INSERT INTO users
+                (username, password, full_name, email, phone, role, department, assigned_block, student_id_num)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ');
+        $stmt->execute([
+            $body['username'],
+            $hash,
+            $body['full_name'],
+            $body['email'],
+            $body['phone']          ?? null,
+            $body['role'],
+            $body['department']     ?? null,
+            $body['assigned_block'] ?? null,
+            $body['student_id_num'] ?? null,
+        ]);
+    } catch (PDOException $e) {
+        if (str_contains($e->getMessage(), 'role')) {
+            error(
+                'This role is not enabled in the database yet. Ask your administrator to run backend/migrations/001_add_key_officer_role.sql',
+                500
+            );
+        }
+        error('Registration failed: ' . $e->getMessage(), 500);
+    }
 
     respond(['message' => 'Registration successful'], 201);
 }

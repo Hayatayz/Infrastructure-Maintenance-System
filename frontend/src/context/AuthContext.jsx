@@ -27,6 +27,7 @@ export function AuthProvider({ children }) {
       student:  '/dashboard/student',
       teacher:  '/dashboard/teacher',
       proctor:  '/dashboard/proctor',
+      key_officer: '/dashboard/key-officer',
       admin:    '/dashboard/admin',
       technician: '/dashboard/admin',
       facility_manager: '/dashboard/admin',

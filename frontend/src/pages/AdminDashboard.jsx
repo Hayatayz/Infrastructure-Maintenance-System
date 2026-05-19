@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { getReports, updateReport, getStats, getUsers } from '../api/api';
 
 export default function AdminDashboard() {
@@ -52,18 +53,25 @@ export default function AdminDashboard() {
 
   const filtered = filter === 'All' ? reports : reports.filter(r => r.status === filter);
 
+  function formatLocation(r) {
+    if (r.block) return `Dorm Block ${r.block} — Room ${r.room_number}`;
+    if (r.building_name) return `${r.building_name} — ${r.room_number}`;
+    return r.room_number || '—';
+  }
+
   if (loading) return <><Navbar /><div className="spinner" /></>;
 
   return (
     <>
       <Navbar />
       <div className="page fade-in">
+        <BackButton to="/" label="Home" />
         <div className="page-header">
           <h1>Admin Dashboard</h1>
-          <p>Full system overview and management</p>
+          <p>View all reports, statuses, and users across the campus</p>
         </div>
 
-        {error && <p className="error-msg" style={{ marginBottom: '16px' }}>⚠️ {error}</p>}
+        {error && <p className="error-msg" style={{ marginBottom: '16px' }}>{error}</p>}
 
         {/* Stats */}
         {stats && (
@@ -101,13 +109,13 @@ export default function AdminDashboard() {
             className={`btn ${tab === 'reports' ? 'btn-primary' : 'btn-outline'}`}
             onClick={() => setTab('reports')}
           >
-            📋 Reports
+            Reports
           </button>
           <button
             className={`btn ${tab === 'users' ? 'btn-primary' : 'btn-outline'}`}
             onClick={() => setTab('users')}
           >
-            👥 Users
+            Users
           </button>
         </div>
 
@@ -152,7 +160,7 @@ export default function AdminDashboard() {
                           <td style={{ fontFamily: 'monospace', fontSize: '12px' }}>{r.request_code}</td>
                           <td>{r.reporter_name}</td>
                           <td style={{ textTransform: 'capitalize' }}>{r.reporter_role}</td>
-                          <td>{r.building_name} — {r.room_number}</td>
+                          <td>{formatLocation(r)}</td>
                           <td>{r.title}</td>
                           <td>{r.category}</td>
                           <td>{r.priority}</td>
@@ -191,7 +199,7 @@ export default function AdminDashboard() {
                     <th>Username</th>
                     <th>Email</th>
                     <th>Role</th>
-                    <th>Department</th>
+                    <th>Block / Dept</th>
                     <th>Status</th>
                     <th>Last Login</th>
                   </tr>
@@ -203,7 +211,7 @@ export default function AdminDashboard() {
                       <td style={{ fontFamily: 'monospace', fontSize: '13px' }}>{u.username}</td>
                       <td style={{ fontSize: '13px' }}>{u.email}</td>
                       <td style={{ textTransform: 'capitalize' }}>{u.role}</td>
-                      <td>{u.department}</td>
+                      <td>{u.assigned_block ? `Block ${u.assigned_block}` : (u.department || '—')}</td>
                       <td>
                         <span className={`badge ${u.status === 'active' ? 'badge-completed' : 'badge-rejected'}`}>
                           {u.status}

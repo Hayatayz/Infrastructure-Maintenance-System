@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BackButton from '../components/BackButton';
+import StaffRegisterLinks from '../components/StaffRegisterLinks';
 
 export default function Login() {
+  const navigate = useNavigate();
   const { login } = useAuth();
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
@@ -23,7 +27,8 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="card login-card fade-in">
-        <h1>🏫 AASTU Maintenance</h1>
+        <BackButton to="/" />
+        <h1>AASTU Maintenance</h1>
         <p>Infrastructure Maintenance Reporting System</p>
 
         <form onSubmit={handleSubmit}>
@@ -49,7 +54,7 @@ export default function Login() {
             />
           </div>
 
-          {error && <p className="error-msg">⚠️ {error}</p>}
+          {error && <p className="error-msg">{error}</p>}
 
           <button
             className="btn btn-primary"
@@ -61,8 +66,18 @@ export default function Login() {
         </form>
 
         <p style={{ marginTop: '20px', fontSize: '13px', color: 'var(--text-muted)', textAlign: 'center' }}>
-          Demo: username <strong>admin</strong> / password <strong>password</strong>
+          Demo admin: <strong>admin</strong> / <strong>password</strong>
         </p>
+
+        <div style={{ borderTop: '1px solid var(--border)', marginTop: '24px', paddingTop: '8px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', textAlign: 'center', marginBottom: '8px' }}>
+            Student?{' '}
+            <span style={{ color: 'var(--primary)', cursor: 'pointer', fontWeight: '600' }} onClick={() => navigate('/register/student')}>
+              Create student account
+            </span>
+          </p>
+          <StaffRegisterLinks />
+        </div>
       </div>
     </div>
   );

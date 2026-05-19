@@ -42,9 +42,9 @@ if ($method === 'GET' && $last === 'buildings') {
 // ─── GET /api/users ─ Admin only ──────────────────────────────────────────
 if ($method === 'GET' && $last === 'users') {
     $user = requireAuth();
-    if (!in_array($user['role'], ['admin', 'proctor'])) error('Forbidden', 403);
+    if (!in_array($user['role'], ['admin', 'technician', 'facility_manager'])) error('Forbidden', 403);
     $stmt = $db->query('
-        SELECT id, username, full_name, email, phone, role, department, status, created_at, last_login
+        SELECT id, username, full_name, email, phone, role, department, assigned_block, status, created_at, last_login
         FROM users ORDER BY created_at DESC
     ');
     respond(['users' => $stmt->fetchAll()]);

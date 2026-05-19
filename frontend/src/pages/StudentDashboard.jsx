@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { getReports, createReport } from '../api/api';
 import axios from 'axios';
 
@@ -60,6 +61,7 @@ export default function StudentDashboard() {
     <>
       <Navbar />
       <div className="page fade-in">
+        <BackButton to="/" label="Home" />
         <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <h1>My Reports</h1>
@@ -70,8 +72,8 @@ export default function StudentDashboard() {
           </button>
         </div>
 
-        {success && <p style={{ color: 'var(--success)', marginBottom: '16px' }}>✅ {success}</p>}
-        {error   && <p className="error-msg" style={{ marginBottom: '16px' }}>⚠️ {error}</p>}
+        {success && <p style={{ color: 'var(--success)', marginBottom: '16px' }}>{success}</p>}
+        {error   && <p className="error-msg" style={{ marginBottom: '16px' }}>{error}</p>}
 
         {showForm && (
           <div className="card fade-in" style={{ marginBottom: '28px' }}>

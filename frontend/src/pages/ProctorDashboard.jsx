@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { getReports, updateReport, getStats } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -42,12 +43,13 @@ export default function ProctorDashboard() {
     <>
       <Navbar />
       <div className="page fade-in">
+        <BackButton to="/" label="Home" />
         <div className="page-header">
           <h1>Block {user?.assigned_block} — Proctor Dashboard</h1>
           <p>Managing dorm reports for Block {user?.assigned_block}</p>
         </div>
 
-        {error && <p className="error-msg" style={{ marginBottom: '16px' }}>⚠️ {error}</p>}
+        {error && <p className="error-msg" style={{ marginBottom: '16px' }}>{error}</p>}
 
         {stats && (
           <div className="stats-grid">

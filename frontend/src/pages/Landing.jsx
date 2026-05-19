@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Users, BarChart3, Building2 } from 'lucide-react';
-
+import { CheckCircle2, Users, BarChart3, Building2, KeyRound } from 'lucide-react';
 export default function Landing() {
   const navigate = useNavigate();
   return (
@@ -13,9 +12,12 @@ export default function Landing() {
           <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }}>Management</button>
           <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }}>Resources</button>
           <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }}>Support</button>
-          <div style={{ display: 'flex', gap: '12px', marginLeft: '32px' }}>
+          <div style={{ display: 'flex', gap: '8px', marginLeft: '32px', flexWrap: 'wrap' }}>
             <button className="btn btn-outline" onClick={() => navigate('/login')} style={{ padding: '8px 16px', fontSize: '14px' }}>Login</button>
-            <button className="btn" style={{ background: '#1f2937', color: '#fff', padding: '8px 16px', fontSize: '14px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer' }} onClick={() => navigate('/register')}>Report Issue</button>
+            <button className="btn btn-outline" onClick={() => navigate('/register/student')} style={{ padding: '8px 16px', fontSize: '14px' }}>Student</button>
+            <button className="btn btn-outline" onClick={() => navigate('/register/teacher')} style={{ padding: '8px 16px', fontSize: '14px' }}>Teacher</button>
+            <button className="btn btn-outline" onClick={() => navigate('/register/proctor')} style={{ padding: '8px 16px', fontSize: '14px' }}>Proctor</button>
+            <button className="btn" style={{ background: '#1f2937', color: '#fff', padding: '8px 16px', fontSize: '14px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer' }} onClick={() => navigate('/register/key_officer')}>Key Office Register</button>
           </div>
         </div>
       </nav>
@@ -30,21 +32,24 @@ export default function Landing() {
             A Better Campus,<br />One Report at a Time.
           </h1>
           <p style={{ fontSize: '16px', color: 'var(--text-muted)', marginBottom: '40px', lineHeight: 1.6, maxWidth: '480px' }}>
-            The official platform for AASTU students, teachers, and proctors to report and manage campus maintenance issues efficiently.
+            For students, teachers, proctors, and Key Office staff who issue classroom keys — each role has its own account and dashboard.
           </p>
-          <div style={{ display: 'flex', gap: '16px' }}>
-            <button className="btn" style={{ background: '#1f2937', color: '#fff', padding: '12px 28px', fontSize: '14px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer', fontWeight: '600' }} onClick={() => navigate('/register')}>
-              Report an Issue
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <button className="btn" style={{ background: '#1f2937', color: '#fff', padding: '12px 24px', fontSize: '14px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer', fontWeight: '600' }} onClick={() => navigate('/register/student')}>
+              Student Register
             </button>
-            <button className="btn btn-outline" style={{ padding: '12px 28px', fontSize: '14px' }} onClick={() => navigate('/login')}>
-              Proctor Login
+            <button className="btn btn-outline" style={{ padding: '12px 24px', fontSize: '14px' }} onClick={() => navigate('/register/key_officer')}>
+              Key Office Register
+            </button>
+            <button className="btn btn-outline" style={{ padding: '12px 24px', fontSize: '14px' }} onClick={() => navigate('/login')}>
+              Staff Login
             </button>
           </div>
         </div>
         <div style={{ position: 'relative' }}>
           <div style={{ background: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)', borderRadius: '20px', padding: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
             <div style={{ background: 'var(--surface)', borderRadius: '16px', padding: '40px', textAlign: 'center', minHeight: '300px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)' }}>
-              <div style={{ fontSize: '80px', marginBottom: '20px' }}>🏢</div>
+              <Building2 size={80} color="var(--primary)" style={{ marginBottom: '20px' }} />
               <p style={{ fontSize: '16px', color: 'var(--text-muted)', marginBottom: '12px' }}>Campus Infrastructure</p>
               <div style={{ background: 'rgba(20, 184, 166, 0.1)', padding: '12px 20px', borderRadius: '8px', display: 'inline-block' }}>
                 <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--primary)' }}>1,240+</div>
@@ -70,21 +75,31 @@ export default function Landing() {
                 icon: Users,
                 title: 'Students',
                 desc: 'Report dorm issues like sockets, bulbs, and furniture instantly. Tracking your request is as easy as checking your notifications.',
-                features: ['Fast reporting', 'Real-time updates']
+                features: ['Fast reporting', 'Real-time updates'],
+                registerPath: '/register/student',
               },
               {
                 icon: Building2,
                 title: 'Proctors',
                 desc: 'Digital dashboard for block management — no more manual room-to-room checks. Overview of entire block status at a glance.',
                 features: ['Block-wide visibility', 'Digital inventory control'],
-                dark: true
+                dark: true,
+                registerPath: '/register/proctor',
               },
               {
                 icon: BarChart3,
                 title: 'Teachers',
                 desc: 'Report classroom equipment issues like projectors and doors easily. Focus on teaching while we handle the facility.',
-                features: ['Quick facility reports', 'High priority flagging']
-              }
+                features: ['Quick facility reports', 'High priority flagging'],
+                registerPath: '/register/teacher',
+              },
+              {
+                icon: KeyRound,
+                title: 'Key Office',
+                desc: 'Staff who issue classroom keys review teacher facility reports for their building block before maintenance is dispatched.',
+                features: ['Verify teacher reports', 'Building-block assignment'],
+                registerPath: '/register/key_officer',
+              },
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -116,6 +131,15 @@ export default function Landing() {
                       <span style={{ color: item.dark ? '#d1d5db' : 'var(--text-muted)' }}>{f}</span>
                     </div>
                   ))}
+                  {item.registerPath && (
+                    <button
+                      className={`btn ${item.dark ? '' : 'btn-outline'}`}
+                      style={{ marginTop: '16px', width: '100%', fontSize: '13px', ...(item.dark ? { background: 'var(--primary)', color: '#fff', border: 'none' } : {}) }}
+                      onClick={() => navigate(item.registerPath)}
+                    >
+                      {item.title === 'Key Office' ? 'Key Office Register' : 'Register'}
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -133,7 +157,7 @@ export default function Landing() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
               {[
                 { title: 'Identity & Categorize', desc: 'Notice an issue? Select the category—Electrical, Plumbing, or Furniture—and describe the problem with a few taps.' },
-                { title: 'Submission & Verification', desc: 'Your report is logged instantly. For student dorms, proctors verify the claim digitally before dispatching the maintenance team.' },
+                { title: 'Submission & Verification', desc: 'Reports are logged instantly. Proctors verify dorm issues; Key Office staff verify teacher classroom reports for their building block before maintenance is dispatched.' },
                 { title: 'Action & Completion', desc: 'Maintenance staff receive the work order. Once fixed, you receive a notification to confirm the resolution.' }
               ].map((step, idx) => (
                 <div key={idx}>
@@ -171,12 +195,18 @@ export default function Landing() {
           <p style={{ fontSize: '16px', color: '#d1d5db', marginBottom: '40px', lineHeight: 1.6 }}>
             Join the digital transformation of AASTU Infrastructure. Reporting takes less than a minute.
           </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn" style={{ background: 'var(--primary)', color: 'white', padding: '14px 32px', fontSize: '15px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer', fontWeight: '600' }} onClick={() => navigate('/register')}>
-              Start a Report
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button className="btn" style={{ background: 'var(--primary)', color: 'white', padding: '14px 28px', fontSize: '15px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer', fontWeight: '600' }} onClick={() => navigate('/register/student')}>
+              Student Register
             </button>
-            <button className="btn btn-outline" style={{ padding: '14px 32px', fontSize: '15px', borderColor: '#4b5563', color: '#d1d5db' }} onClick={() => navigate('/login')}>
-              Support Portal
+            <button className="btn btn-outline" style={{ padding: '14px 28px', fontSize: '15px', borderColor: '#4b5563', color: '#d1d5db' }} onClick={() => navigate('/register/key_officer')}>
+              Key Office Register
+            </button>
+            <button className="btn btn-outline" style={{ padding: '14px 28px', fontSize: '15px', borderColor: '#4b5563', color: '#d1d5db' }} onClick={() => navigate('/register/proctor')}>
+              Proctor Register
+            </button>
+            <button className="btn btn-outline" style={{ padding: '14px 28px', fontSize: '15px', borderColor: '#4b5563', color: '#d1d5db' }} onClick={() => navigate('/login')}>
+              Staff Login
             </button>
           </div>
         </div>
