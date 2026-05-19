@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { register } from '../api/api';
+import BackButton from '../components/BackButton';
+import { DORM_BLOCKS, GIRLS_BLOCKS, KEY_OFFICE_BLOCKS, ROLE_LABELS } from '../constants/roles';
+
+const VALID_ROLES = ['student', 'teacher', 'proctor', 'key_officer'];
+
+export default function Register() {
+  const navigate = useNavigate();
+  const { role: roleParam } = useParams();
+  const role = VALID_ROLES.includes(roleParam) ? roleParam : 'student';
+  const roleLabel = ROLE_LABELS[role] || 'User';
+
+  const [form, setForm] = useState({
+    full_name: '', username: '', email: '', phone: '',
+    password: '', confirm_password: '',
+    student_id_num: '', department: '', assigned_block: '',
+  });
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  function update(field, value) {
+    setForm(prev => ({ ...prev, [field]: value }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    if (form.password !== form.confirm_password) {
+      setError('Passwords do not match');
+      return;
+    }
+    setLoading(true);
+    try {
+      await register({ ...form, role });
+      setSuccess('Account created! You can now login.');
+      setTimeout(() => navigate('/login'), 2000);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const blockOptions = role === 'key_officer' ? KEY_OFFICE_BLOCKS : DORM_BLOCKS;
+  const blockLabel = role === 'key_officer'
+    ? 'Assigned Building / Block (key office)'
+    : 'Assigned Dorm Block';
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <nav className="navbar">
+        <div>
+        <div>
+        </div>
+        </div>
+      </nav>
+    </div>
+  );
+}
